@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "self-healing-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi","uvicorn","pydantic>=2.9,<3","pydantic-settings","httpx","jinja2","docker","pyyaml","defusedxml"]
+[project.optional-dependencies]
+ui = ["streamlit"]
+dev = ["pytest","pytest-asyncio","pytest-cov","mutmut>=3.3,<4","matplotlib","ruff"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src","."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope="function"
+[tool.mutmut]
+source_paths = ["src"]
+only_mutate = ["src/self_healing_agent/diagnostics/traceback_parser.py","src/self_healing_agent/guardrails/ast_security_filter.py","src/self_healing_agent/guardrails/opa_evaluator.py","src/self_healing_agent/schemas/dto.py"]
+also_copy = ["prompts","grammars","policies","benchmarks"]
+pytest_add_cli_args_test_selection = ["tests/unit/test_core.py","tests/unit/test_delta.py"]
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I"]

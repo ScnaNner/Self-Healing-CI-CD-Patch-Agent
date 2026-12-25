@@ -1,0 +1,2 @@
+src/task.py:5: in repair
+E   AttributeError: 'FieldInfo' object has no attribute 'type_'

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "attr",
+    "type": "AttributeError",
+    "before": "s.lowercase()",
+    "after": "s.lower()"
+  },
+  {
+    "id": "reuse",
+    "type": "ImportError",
+    "before": "from operator import old_neg",
+    "after": "return op.neg(value)",
+    "note": "Only when import operator as op already exists and the enclosing function takes value. Replace a broken local import with the intended return using the existing binding."
+  },
+  {
+    "id": "type",
+    "type": "TypeError",
+    "before": "count + text",
+    "after": "count + int(text)"
+  },
+  {
+    "id": "value",
+    "type": "ValueError",
+    "before": "int(hex_text)",
+    "after": "int(hex_text, 16)"
+  },
+  {
+    "id": "edge",
+    "type": "AssertionError",
+    "before": "x > lower",
+    "after": "x >= lower"
+  }
+]

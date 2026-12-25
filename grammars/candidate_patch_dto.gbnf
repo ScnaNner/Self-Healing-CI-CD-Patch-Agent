@@ -1,0 +1,6 @@
+root ::= "{" "\"diagnosis\":" str ",\"root_cause_category\":" category ",\"ieee829_incident\":" incident ",\"target_file_path\":" str ",\"original_code_block\":" str ",\"patched_code_block\":" str ",\"confidence_score\":" score "}"
+incident ::= "{" "\"incident_id\":" str ",\"exception_type\":" str ",\"faulty_file_path\":" str ",\"faulty_line_number\":" [1-9] [0-9]* ",\"severity\":" severity "}"
+category ::= "\"DEPENDENCY_API_BREAKING_CHANGE\"" | "\"TYPE_MISMATCH_OR_ATTRIBUTE_ERROR\"" | "\"LOGIC_OR_BOUNDARY_REGRESSION\"" | "\"CONFIGURATION_OR_IMPORT_ERROR\""
+severity ::= "\"LOW\"" | "\"MEDIUM\"" | "\"HIGH\"" | "\"CRITICAL\""
+score ::= "0" ("." [0-9]+)? | "1" ("." "0"+)?
+str ::= "\"" ([^"\\\x00-\x1F] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4}))* "\""

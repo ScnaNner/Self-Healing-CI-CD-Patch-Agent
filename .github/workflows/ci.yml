@@ -1,0 +1,23 @@
+name: Test repair agent
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e '.[ui,dev]'
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: v1.4.2
+      - run: opa check policies && python -m benchmarks.adversarial_redteam.audit
+      - run: pytest -q --cov=self_healing_agent --cov-branch --cov-fail-under=85
+      - run: docker build -f Dockerfile.sandbox -t healing-sandbox:local .
+      - run: python -m benchmarks.run_benchmarks
+      - run: python -c "import json; assert json.load(open('benchmarks/results/replay/summary.json'))['verified']==50"
+      - run: mutmut run --max-children 2 && python scripts/mutation_summary.py
+      - run: python -c "import json; m=list(json.load(open('benchmarks/results/mutation.json')).values()); assert sum(i['killed'] for i in m)>=.8*sum(i['total'] for i in m)"

@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /agent
+COPY pyproject.toml .
+COPY src src
+RUN pip install --no-cache-dir ".[ui]"
+COPY prompts prompts
+COPY grammars grammars
+CMD ["uvicorn","self_healing_agent.ingestion.webhook_router:app","--host","0.0.0.0"]

@@ -1,0 +1,46 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Test, lint & mutation caches
+.pytest_cache/
+.coverage*
+.ruff_cache/
+mutants/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Local staging, QA scratch & archives
+.qa/
+.stage/
+target/
+*.zip
+*.tgz
+*.tar.gz
+V1.sha256
+
+# Plans, personal course reports & literature PDFs (keep private / off GitHub)
+IMPLEMENTATION_PLAN.md
+*PLAN*.md
+Literature_Review_*
+*IEEE_Report*
+*22290035*
+*.pdf
+*.docx
+literature_papers/
+docs/
+benchmarks/results/

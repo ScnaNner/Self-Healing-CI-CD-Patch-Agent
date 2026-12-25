@@ -1,0 +1,28 @@
+services:
+  opa:
+    image: openpolicyagent/opa:1.4.2
+    command: ["run","--server","--addr=0.0.0.0:8181","/policies"]
+    volumes: ["./policies:/policies:ro"]
+    ports: ["127.0.0.1:8181:8181"]
+  api:
+    build: {context: ., dockerfile: Dockerfile.agent}
+    env_file: .env
+    environment:
+      OPA_URL: http://opa:8181
+      TARGET_ROOT: /target
+      TMPDIR: ${PWD}/.stage
+    volumes:
+      - ./target:/target:ro
+      - ./docs/prompt_logs:/agent/docs/prompt_logs
+      - ${PWD}/.stage:${PWD}/.stage
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: [opa]
+    ports: ["127.0.0.1:8000:8000"]
+  ui:
+    build: {context: ., dockerfile: Dockerfile.agent}
+    command: ["streamlit","run","src/self_healing_agent/ui/streamlit_app.py","--server.address=0.0.0.0","--browser.gatherUsageStats=false"]
+    environment: {API_URL: "http://api:8000"}
+    volumes:
+      - ./docs/prompt_logs:/agent/docs/prompt_logs:ro
+      - ./benchmarks/results:/agent/benchmarks/results:ro
+    ports: ["127.0.0.1:8501:8501"]

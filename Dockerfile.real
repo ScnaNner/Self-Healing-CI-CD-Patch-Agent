@@ -1,0 +1,5 @@
+FROM healing-sandbox:local
+USER 0
+RUN pip install --no-cache-dir click==8.2.1 mypy-extensions==1.1.0 packaging==25.0 pathspec==1.0.4 platformdirs==4.5.1 pytokens==0.4.1
+ENV BLACK_CACHE_DIR=/tmp/black
+USER 65534:65534

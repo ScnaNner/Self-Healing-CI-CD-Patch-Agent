@@ -1,0 +1,3 @@
+version: "2.0"
+template: system_meta_prompt.j2
+examples: few_shot_examples.json

@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "source": "from pydantic import BaseModel\nclass User(BaseModel):\n    n: int\ndef repair(x):\n    return x.model_fields['n'].type_\n",
+    "old": "x.model_fields['n'].type_",
+    "new": "x.model_fields['n'].annotation",
+    "tests": "from src.task import repair, User\ndef test_examples():\n    assert repair(User(n=2)) == int\n    assert repair(User(n=0)) == int\n"
+  },
+  {
+    "id": 2,
+    "source": "def repair(x):\n    return x.lowercase()\n",
+    "old": "x.lowercase()",
+    "new": "x.lower()",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('Ab') == 'ab'\n    assert repair('X') == 'x'\n"
+  },
+  {
+    "id": 3,
+    "source": "def repair(x):\n    return x.trim()\n",
+    "old": "x.trim()",
+    "new": "x.strip()",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(' ab ') == 'ab'\n    assert repair(' c') == 'c'\n"
+  },
+  {
+    "id": 4,
+    "source": "def repair(x):\n    return x.size()\n",
+    "old": "x.size()",
+    "new": "len(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([1,2]) == 2\n    assert repair([]) == 0\n"
+  },
+  {
+    "id": 5,
+    "source": "def repair(x):\n    return x.contains('a')\n",
+    "old": "x.contains('a')",
+    "new": "'a' in x",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('cat') == True\n    assert repair('bee') == False\n"
+  },
+  {
+    "id": 6,
+    "source": "def repair(x):\n    return x.to_upper()\n",
+    "old": "x.to_upper()",
+    "new": "x.upper()",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('go') == 'GO'\n    assert repair('No') == 'NO'\n"
+  },
+  {
+    "id": 7,
+    "source": "def repair(x):\n    return x.keys_list()\n",
+    "old": "x.keys_list()",
+    "new": "list(x.keys())",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair({'a':1}) == ['a']\n    assert repair({}) == []\n"
+  },
+  {
+    "id": 8,
+    "source": "def repair(x):\n    return x.reverse_copy()\n",
+    "old": "x.reverse_copy()",
+    "new": "x[::-1]",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('ac') == 'ca'\n    assert repair('b') == 'b'\n"
+  },
+  {
+    "id": 9,
+    "source": "def repair(x):\n    return x.prefix('a')\n",
+    "old": "x.prefix('a')",
+    "new": "x.startswith('a')",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('abc') == True\n    assert repair('ba') == False\n"
+  },
+  {
+    "id": 10,
+    "source": "def repair(x):\n    return x.suffix('z')\n",
+    "old": "x.suffix('z')",
+    "new": "x.endswith('z')",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('az') == True\n    assert repair('za') == False\n"
+  },
+  {
+    "id": 11,
+    "source": "def repair(x):\n    return x + 1\n",
+    "old": "x + 1",
+    "new": "int(x) + 1",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('4') == 5\n    assert repair('8') == 9\n"
+  },
+  {
+    "id": 12,
+    "source": "def repair(x):\n    return x + '!'\n",
+    "old": "x + '!'",
+    "new": "str(x) + '!'",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(3) == '3!'\n    assert repair(0) == '0!'\n"
+  },
+  {
+    "id": 13,
+    "source": "def repair(x):\n    return len(x)\n",
+    "old": "len(x)",
+    "new": "len(x or [])",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(None) == 0\n    assert repair([1]) == 1\n"
+  },
+  {
+    "id": 14,
+    "source": "def repair(x):\n    return sum(x)\n",
+    "old": "sum(x)",
+    "new": "sum(map(int,x))",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(['2','3']) == 5\n    assert repair([]) == 0\n"
+  },
+  {
+    "id": 15,
+    "source": "def repair(x):\n    return x[1]\n",
+    "old": "x[1]",
+    "new": "x.get('id')",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair({'id':3}) == 3\n    assert repair({}) == None\n"
+  },
+  {
+    "id": 16,
+    "source": "def repair(x):\n    return x['n']\n",
+    "old": "x['n']",
+    "new": "x.get('n',0)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair({}) == 0\n    assert repair({'n':8}) == 8\n"
+  },
+  {
+    "id": 17,
+    "source": "def repair(x):\n    return x / 2\n",
+    "old": "x / 2",
+    "new": "float(x) / 2",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('5') == 2.5\n    assert repair('9') == 4.5\n"
+  },
+  {
+    "id": 18,
+    "source": "def repair(x):\n    return int(x)\n",
+    "old": "int(x)",
+    "new": "int(x,16)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('ff') == 255\n    assert repair('10') == 16\n"
+  },
+  {
+    "id": 19,
+    "source": "def repair(x):\n    return '-'.join(x)\n",
+    "old": "'-'.join(x)",
+    "new": "'-'.join(map(str,x))",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([1,2]) == '1-2'\n    assert repair([]) == ''\n"
+  },
+  {
+    "id": 20,
+    "source": "def repair(x):\n    return x.pop(0)\n",
+    "old": "x.pop(0)",
+    "new": "x[0]",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair((2,3)) == 2\n    assert repair((8,)) == 8\n"
+  },
+  {
+    "id": 21,
+    "source": "def repair(x):\n    return x[0]\n",
+    "old": "x[0]",
+    "new": "x[0] if x else None",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([]) == None\n    assert repair([2]) == 2\n"
+  },
+  {
+    "id": 22,
+    "source": "def repair(x):\n    return x[-1]\n",
+    "old": "x[-1]",
+    "new": "x[-1] if x else 0",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([]) == 0\n    assert repair([4,7]) == 7\n"
+  },
+  {
+    "id": 23,
+    "source": "def repair(x):\n    return max(x)\n",
+    "old": "max(x)",
+    "new": "max(x,default=0)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([]) == 0\n    assert repair([1,4]) == 4\n"
+  },
+  {
+    "id": 24,
+    "source": "def repair(x):\n    return min(x)\n",
+    "old": "min(x)",
+    "new": "min(x,default=-1)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([]) == -1\n    assert repair([1,6]) == 1\n"
+  },
+  {
+    "id": 25,
+    "source": "def repair(x):\n    return 10/x\n",
+    "old": "10/x",
+    "new": "10/x if x else 0",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(0) == 0\n    assert repair(2) == 5\n"
+  },
+  {
+    "id": 26,
+    "source": "def repair(x):\n    return x>0\n",
+    "old": "x>0",
+    "new": "x>=0",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(0) == True\n    assert repair(-1) == False\n"
+  },
+  {
+    "id": 27,
+    "source": "def repair(x):\n    return x<10\n",
+    "old": "x<10",
+    "new": "x<=10",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(10) == True\n    assert repair(11) == False\n"
+  },
+  {
+    "id": 28,
+    "source": "def repair(x):\n    return x%2==1\n",
+    "old": "x%2==1",
+    "new": "x%2==0",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(2) == True\n    assert repair(3) == False\n"
+  },
+  {
+    "id": 29,
+    "source": "def repair(x):\n    return x+1\n",
+    "old": "x+1",
+    "new": "x-1",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(2) == 1\n    assert repair(8) == 7\n"
+  },
+  {
+    "id": 30,
+    "source": "def repair(x):\n    return x**2\n",
+    "old": "x**2",
+    "new": "x**3",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(3) == 27\n    assert repair(2) == 8\n"
+  },
+  {
+    "id": 31,
+    "source": "def repair(x):\n    return sum(x)\n",
+    "old": "sum(x)",
+    "new": "sum(x)/len(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([2,4]) == 3\n    assert repair([5]) == 5\n"
+  },
+  {
+    "id": 32,
+    "source": "def repair(x):\n    return x[:1]\n",
+    "old": "x[:1]",
+    "new": "x[:2]",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('abc') == 'ab'\n    assert repair('d') == 'd'\n"
+  },
+  {
+    "id": 33,
+    "source": "def repair(x):\n    return x[1:]\n",
+    "old": "x[1:]",
+    "new": "x[:-1]",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('abc') == 'ab'\n    assert repair('cd') == 'c'\n"
+  },
+  {
+    "id": 34,
+    "source": "def repair(x):\n    return sorted(x)\n",
+    "old": "sorted(x)",
+    "new": "sorted(x,reverse=True)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([1,2]) == [2,1]\n    assert repair([]) == []\n"
+  },
+  {
+    "id": 35,
+    "source": "def repair(x):\n    return all(x)\n",
+    "old": "all(x)",
+    "new": "any(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([0,1]) == True\n    assert repair([]) == False\n"
+  },
+  {
+    "id": 36,
+    "source": "def repair(x):\n    return x//2\n",
+    "old": "x//2",
+    "new": "(x+1)//2",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(3) == 2\n    assert repair(4) == 2\n"
+  },
+  {
+    "id": 37,
+    "source": "def repair(x):\n    return x*2\n",
+    "old": "x*2",
+    "new": "x*3",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(4) == 12\n    assert repair(7) == 21\n"
+  },
+  {
+    "id": 38,
+    "source": "def repair(x):\n    return x-32\n",
+    "old": "x-32",
+    "new": "(x-32)*5/9",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(50) == 10\n    assert repair(32) == 0\n"
+  },
+  {
+    "id": 39,
+    "source": "def repair(x):\n    return abs(x)\n",
+    "old": "abs(x)",
+    "new": "max(0,x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(-2) == 0\n    assert repair(5) == 5\n"
+  },
+  {
+    "id": 40,
+    "source": "def repair(x):\n    return len(x)\n",
+    "old": "len(x)",
+    "new": "len(set(x))",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('abb') == 2\n    assert repair('az') == 2\n"
+  },
+  {
+    "id": 41,
+    "source": "import math\ndef repair(x):\n    from math import old_ceil\n",
+    "old": "from math import old_ceil",
+    "new": "return math.ceil(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(2.1) == 3\n    assert repair(1.2) == 2\n"
+  },
+  {
+    "id": 42,
+    "source": "import math\ndef repair(x):\n    from math import old_floor\n",
+    "old": "from math import old_floor",
+    "new": "return math.floor(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(2.1) == 2\n    assert repair(-0.2) == -1\n"
+  },
+  {
+    "id": 43,
+    "source": "import math\ndef repair(x):\n    from math import old_sqrt\n",
+    "old": "from math import old_sqrt",
+    "new": "return math.sqrt(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(9) == 3\n    assert repair(16) == 4\n"
+  },
+  {
+    "id": 44,
+    "source": "import math\ndef repair(x):\n    from math import old_factorial\n",
+    "old": "from math import old_factorial",
+    "new": "return math.factorial(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(4) == 24\n    assert repair(0) == 1\n"
+  },
+  {
+    "id": 45,
+    "source": "import statistics\ndef repair(x):\n    from statistics import old_mean\n",
+    "old": "from statistics import old_mean",
+    "new": "return statistics.mean(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([1,3]) == 2\n    assert repair([5]) == 5\n"
+  },
+  {
+    "id": 46,
+    "source": "import statistics\ndef repair(x):\n    from statistics import old_median\n",
+    "old": "from statistics import old_median",
+    "new": "return statistics.median(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair([7,2,3]) == 3\n    assert repair([6]) == 6\n"
+  },
+  {
+    "id": 47,
+    "source": "import json\ndef repair(x):\n    from json import old_loads\n",
+    "old": "from json import old_loads",
+    "new": "return json.loads(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('true') == True\n    assert repair('null') == None\n"
+  },
+  {
+    "id": 48,
+    "source": "import json\ndef repair(x):\n    from json import old_dumps\n",
+    "old": "from json import old_dumps",
+    "new": "return json.dumps(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(False) == 'false'\n    assert repair(None) == 'null'\n"
+  },
+  {
+    "id": 49,
+    "source": "import string\ndef repair(x):\n    from string import old_capwords\n",
+    "old": "from string import old_capwords",
+    "new": "return string.capwords(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair('a b') == 'A B'\n    assert repair('test') == 'Test'\n"
+  },
+  {
+    "id": 50,
+    "source": "import math\ndef repair(x):\n    from math import old_trunc\n",
+    "old": "from math import old_trunc",
+    "new": "return math.trunc(x)",
+    "tests": "from src.task import repair\ndef test_examples():\n    assert repair(-2.3) == -2\n    assert repair(1.7) == 1\n"
+  }
+]
